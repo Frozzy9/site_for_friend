@@ -36,9 +36,9 @@
       text: 'Что хочется изменить?',
       options: [
         { value: 'refresh', label: 'Освежить оттенок' },
-        { value: 'dimension', label: 'Добавить переход и объём' },
+        { value: 'dimension', label: 'Добавить объём и рельеф' },
         { value: 'lighter', label: 'Стать светлее' },
-        { value: 'shine', label: 'Вернуть блеск и мягкость' }
+        { value: 'accent', label: 'Сделать цветной акцент' }
       ]
     },
     {
@@ -63,45 +63,45 @@
   ];
 
   var services = {
-    balayage: {
-      title: 'Балаяж',
-      url: 'services/balayazh.html',
-      img: 'images/gallery-1.jpg',
-      alt: 'Тёплый балаяж на длинных волосах',
+    airtouch: {
+      title: 'AirTouch',
+      url: 'services/airtouch.html',
+      img: 'images/works/airtouch-1.jpg',
+      alt: 'AirTouch — реальная работа Елены',
+      time: '4–5 часов',
+      price: 'от 7 000 ₽'
+    },
+    melirovanie: {
+      title: 'Мелирование',
+      url: 'services/melirovanie.html',
+      img: 'images/works/melirovanie-srednee-1.jpg',
+      alt: 'Мелирование — реальная работа Елены',
       time: '3–4 часа',
       price: 'от 5 000 ₽'
     },
     toning: {
       title: 'Тонирование',
       url: 'services/tonirovanie.html',
-      img: 'images/gallery-2.jpg',
-      alt: 'Мягкое тонирование в тёплый коричневый оттенок',
+      img: 'images/works/okrashivanie-korney-1.jpg',
+      alt: 'Окрашивание корней и тонирование — реальная работа Елены',
       time: '1,5–2 часа',
       price: 'от 3 000 ₽'
     },
-    blond: {
-      title: 'Блонд',
-      url: 'services/blond.html',
-      img: 'images/gallery-3.jpg',
-      alt: 'Холодный блонд с плавным переходом',
-      time: '4–5 часов',
-      price: 'от 7 000 ₽'
-    },
-    care: {
-      title: 'Уход и восстановление',
-      url: 'services/uhod.html',
-      img: 'images/gallery-4.jpg',
-      alt: 'Уход за волосами в салоне',
-      time: '1–1,5 часа',
-      price: 'от 2 500 ₽'
+    hidden: {
+      title: 'Скрытое окрашивание',
+      url: 'services/skrytoe-okrashivanie.html',
+      img: 'images/works/skrytoe-1.jpg',
+      alt: 'Скрытое окрашивание — реальная работа Елены',
+      time: '2,5–3 часа',
+      price: 'от 4 500 ₽'
     }
   };
 
   var reasons = {
-    balayage: 'Вы хотите мягкий переход и объём — балаяж даст естественный контраст без резкой линии.',
-    toning: 'Вам нужно освежить оттенок без глубокого вмешательства — тонирование быстро вернёт блеск и уберёт желтизну.',
-    blond: 'Вы хотите стать светлее — подберём оттенок и план осветления под состояние волос.',
-    care: 'Сначала стоит вернуть волосам плотность и блеск — уход восстановит структуру и подготовит к окрашиванию.'
+    airtouch: 'Вы хотите объём и мягкий переход — AirTouch даст воздушную растяжку цвета без резких границ.',
+    melirovanie: 'Вы хотите стать светлее и добавить рельеф — мелирование создаст естественные блики и глубину.',
+    toning: 'Вам нужно освежить оттенок без глубокого вмешательства — тонирование вернёт блеск и уберёт желтизну.',
+    hidden: 'Вы хотите цветной акцент без тотального окрашивания — скрытое окрашивание оставит верхние пряди привычными.'
   };
 
   var answers = {};
@@ -144,14 +144,14 @@
   }
 
   function recommend() {
-    if (answers.hair === 'damaged' || answers.goal === 'shine') {
-      return 'care';
+    if (answers.goal === 'accent') {
+      return 'hidden';
     }
     if (answers.goal === 'lighter') {
-      return 'blond';
+      return 'melirovanie';
     }
     if (answers.goal === 'dimension') {
-      return 'balayage';
+      return 'airtouch';
     }
     return 'toning';
   }
@@ -159,17 +159,23 @@
   function getNotes(id) {
     var notes = [];
 
-    if (id === 'blond' && answers.hair === 'dark') {
-      notes.push('Тёмная база может потребовать двух визитов.');
+    if (id === 'airtouch' && answers.hair === 'damaged') {
+      notes.push('Сначала оценим состояние волос — возможно, понадобится подготовка.');
     }
-    if (id === 'blond' && answers.time === 'short') {
-      notes.push('Заложите 4–5 часов или начните с консультации.');
+    if (id === 'airtouch' && answers.time === 'short') {
+      notes.push('На AirTouch нужно 4–5 часов — лучше выбрать день свободнее.');
     }
-    if (id === 'balayage' && answers.time === 'short') {
-      notes.push('На процедуру нужно 3–4 часа — лучше выбрать день свободнее.');
+    if (id === 'melirovanie' && answers.hair === 'dark') {
+      notes.push('На тёмной базе может понадобиться подготовка и тонирование.');
     }
-    if (id === 'care' && answers.hair === 'damaged' && answers.goal !== 'shine') {
-      notes.push('После восстановления можно вернуться к окрашиванию.');
+    if (id === 'melirovanie' && answers.time === 'short') {
+      notes.push('Мелирование занимает 3–4 часа.');
+    }
+    if (id === 'hidden' && answers.hair === 'dark') {
+      notes.push('Для яркого акцента на тёмной базе может понадобиться осветление.');
+    }
+    if (id === 'hidden' && answers.time === 'short') {
+      notes.push('На скрытое окрашивание нужно 2,5–3 часа.');
     }
     if (id === 'toning' && answers.hair === 'blonde') {
       notes.push('Тонирование поддержит оттенок между осветлениями.');

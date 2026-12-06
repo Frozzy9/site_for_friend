@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Онлайн-запись — Елена, колорист</title>
+  <meta name="description" content="Онлайн-запись к колористу Елене: выберите услугу, дату и свободное время. Заявка подтверждается вручную.">
+  <meta name="theme-color" content="#fbf8f5">
+  <meta property="og:title" content="Онлайн-запись — Елена, колорист">
+  <meta property="og:description" content="Выберите услугу, дату и свободное время. Елена подтвердит запись.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23231c18'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23fbf8f5' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="booking.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top" class="booking-page">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="Елена — колорист, на главную">
+        <span class="logo__name">Елена</span>
+        <span class="logo__role">колорист</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html#about">Обо мне</a></li>
+          <li><a class="nav__link" href="index.html#services">Услуги</a></li>
+          <li><a class="nav__link" href="index.html#assistant">Подбор</a></li>
+          <li><a class="nav__link" href="index.html#gallery">Галерея</a></li>
+          <li><a class="nav__link" href="index.html#contacts">Контакты</a></li>
+        </ul>
+        <a class="button button--small nav__cta" href="#booking-form" aria-current="page">Записаться</a>
+      </nav>
+
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumbs container" aria-label="Хлебные крошки">
+      <ol>
+        <li><a href="index.html">Главная</a></li>
+        <li aria-current="page">Онлайн-запись</li>
+      </ol>
+    </nav>
+
+    <section class="booking-hero" aria-labelledby="booking-title">
+      <div class="container booking-hero__inner">
+        <div class="booking-hero__content reveal">
+          <p class="eyebrow">Онлайн-запись</p>
+          <h1 class="booking-hero__title" id="booking-title">Выберите время<br><em>для своего цвета</em></h1>
+          <p class="booking-hero__lead">Выберите услугу, дату и свободное окно. Заявка придёт Елене — она подтвердит запись и свяжется с вами.</p>
+          <ul class="booking-hero__facts">
+            <li><span>Подтверждение</span>вручную Еленой</li>
+            <li><span>График</span>Вт–Сб, 10:00–20:00</li>
+            <li><span>Связь</span><a href="tel:+79155789809">+7 915 578-98-09</a></li>
+          </ul>
+        </div>
+
+        <aside class="booking-note reveal" aria-label="Как проходит запись">
+          <p class="booking-note__eyebrow">Как это работает</p>
+          <ol>
+            <li>Выбираете услугу и свободное время.</li>
+            <li>Оставляете имя и телефон.</li>
+            <li>Елена подтверждает запись и уточняет детали.</li>
+          </ol>
+          <p class="booking-note__hint">Если не получается выбрать время — позвоните или напишите в <a href="https://t.me/elena_color" target="_blank" rel="noopener noreferrer">Telegram</a>.</p>
+        </aside>
+      </div>
+    </section>
+
+
+    <section class="section booking-section" aria-labelledby="form-title">
+      <div class="container booking-layout">
+        <div class="booking-main">
+          <div class="section__head reveal">
+            <p class="eyebrow">Запись</p>
+            <h2 class="section__title" id="form-title">Забронировать время</h2>
+            <p class="section__subtitle">Свободные окна показываются сразу. Заявка не подтверждена, пока Елена не нажмёт «Подтвердить».</p>
+          </div>
+
+          <form class="booking-card" id="booking-form" novalidate>
+            <div class="booking-status" id="booking-status" role="status" aria-live="polite" hidden></div>
+
+            <div class="booking-field">
+              <label class="booking-label" for="booking-service">Услуга</label>
+              <select class="booking-select" id="booking-service" name="service" required>
+                <option value="">Загружаем услуги…</option>
+              </select>
+            </div>
+
+            <fieldset class="booking-field booking-field--plain">
+              <legend class="booking-label">Дата</legend>
+              <div class="booking-dates" id="booking-dates" role="group" aria-label="Выберите дату"></div>
+            </fieldset>
+
+            <fieldset class="booking-field booking-field--plain">
+              <legend class="booking-label">Свободное время</legend>
+              <div class="booking-times" id="booking-times" aria-live="polite">
+                <p class="booking-times__empty">Выберите дату</p>
+              </div>
+            </fieldset>
+
+            <div class="booking-summary" id="booking-summary" aria-live="polite">Выберите услугу, дату и время.</div>
+
+            <div class="booking-field-grid">
+              <div class="booking-field">
+                <label class="booking-label" for="booking-name">Имя</label>
+                <input class="booking-input" id="booking-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" maxlength="80" required>
+              </div>
+              <div class="booking-field">
+                <label class="booking-label" for="booking-phone">Телефон</label>
+                <input class="booking-input" id="booking-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 999 123-45-67" maxlength="20" required>
+              </div>
+            </div>
+
+            <div class="booking-field">
+              <label class="booking-label" for="booking-comment">Комментарий <span class="booking-optional">необязательно</span></label>
+              <textarea class="booking-textarea" id="booking-comment" name="comment" rows="3" maxlength="500" placeholder="Например: длина волос, пожелания по оттенку"></textarea>
+            </div>
+
+            <label class="booking-consent">
+              <input id="booking-consent" name="consent" type="checkbox" required>
+              <span>Согласен с <a href="privacy.html" target="_blank" rel="noopener noreferrer">политикой конфиденциальности</a> и обработкой персональных данных</span>
+            </label>
+
+            <div class="booking-honeypot" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
+              <label for="booking-website">Не заполняйте это поле</label>
+              <input id="booking-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <button class="button booking-submit" id="booking-submit" type="submit">Записаться</button>
+            <p class="booking-disclaimer">Нажимая «Записаться», вы отправляете заявку. Запись считается подтверждённой только после ответа Елены.</p>
+          </form>
+
+          <div class="booking-success" id="booking-success" role="status" tabindex="-1" hidden>
+            <p class="booking-success__eyebrow">Заявка отправлена</p>
+            <h2 class="booking-success__title">Спасибо! Жду подтверждения</h2>
+            <p id="booking-success-text">Елена получит заявку и свяжется с вами.</p>
+            <p class="booking-success__id" id="booking-success-id"></p>
+            <div class="booking-success__actions">
+              <button class="button" id="booking-reset" type="button">Записаться ещё раз</button>
+              <a class="button button--ghost" href="https://t.me/elena_color" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+            </div>
+          </div>
+
+          <noscript>
+            <p class="booking-noscript">Для онлайн-записи нужен JavaScript. Позвоните по телефону <a href="tel:+79155789809">+7 915 578-98-09</a> или напишите в Telegram.</p>
+          </noscript>
+        </div>
+
+        <aside class="booking-aside reveal" aria-label="Информация о записи">
+          <div class="booking-aside__card">
+            <p class="booking-note__eyebrow">Перед визитом</p>
+            <ul class="booking-list">
+              <li>Если волосы окрашены — предупредите об этом в комментарии.</li>
+              <li>Точное время и стоимость Елена уточнит после подтверждения.</li>
+              <li>Если планы изменились, позвоните как можно раньше.</li>
+            </ul>
+          </div>
+          <div class="booking-aside__contact">
+            <span>Остались вопросы?</span>
+            <a href="tel:+79155789809">+7 915 578-98-09</a>
+            <a href="https://wa.me/79155789809" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year">2026</span> Елена · Колорист</p>
+      <p class="footer__note">Сайт-визитка · сделано с любовью к цвету</p>
+      <p class="footer__phone">
+        <a href="tel:+79155789809">+7 915 578-98-09</a>
+        <a class="footer__wa" href="https://wa.me/79155789809" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
+      </p>
+      <a class="footer__top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
+    </div>
+    <p class="container footer__disclaimer">Фотографии на сайте — реальные работы Елены. <a href="privacy.html">Политика конфиденциальности</a></p>
+  </footer>
+
+  <script src="script.js" defer></script>
+  <script src="booking-config.js" defer></script>
+  <script src="booking.js" defer></script>
+</body>
+</html>
+
